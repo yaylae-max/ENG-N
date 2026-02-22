@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMK Görev Yönetim Portalı</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="top-nav">
+        <div class="brand">CMK Portal</div>
+        <button class="ghost-btn" id="demoBtn">Demo Veri Doldur</button>
+      </nav>
+      <div class="hero-content">
+        <h1>CMK görev girişi ve işlem yönetimi</h1>
+        <p>
+          Avukat atamaları, görev kayıtları, duruşma takibi ve raporlama süreçlerini tek panelden
+          yönetmek için modern bir başlangıç arayüzü.
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card form-card">
+        <h2>Yeni Görev Girişi</h2>
+        <form id="taskForm">
+          <div class="grid two">
+            <label>
+              Görev Türü
+              <select name="taskType" required>
+                <option value="">Seçiniz</option>
+                <option>CMK Müdafi Ataması</option>
+                <option>Çocuk İzlem Görevi</option>
+                <option>Nöbet Görevi</option>
+              </select>
+            </label>
+            <label>
+              Öncelik
+              <select name="priority" required>
+                <option>Düşük</option>
+                <option selected>Orta</option>
+                <option>Yüksek</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Görev Tarihi
+              <input type="date" name="date" required />
+            </label>
+            <label>
+              Saat
+              <input type="time" name="time" required />
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Atanan Avukat
+              <input type="text" name="lawyer" placeholder="Örn: Av. Ayşe Yılmaz" required />
+            </label>
+            <label>
+              Mahkeme / Kurum
+              <input type="text" name="institution" placeholder="Örn: İstanbul 5. Ağır Ceza" required />
+            </label>
+          </div>
+
+          <label>
+            Açıklama
+            <textarea name="description" rows="3" placeholder="Göreve dair kısa not..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn">Görevi Kaydet</button>
+            <button type="reset" class="ghost-btn">Temizle</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Günün İşlemleri</h2>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <section class="card stats">
+        <h2>Hızlı Durum Özeti</h2>
+        <div class="stat-grid">
+          <article>
+            <h3 id="totalCount">0</h3>
+            <p>Toplam Görev</p>
+          </article>
+          <article>
+            <h3 id="highCount">0</h3>
+            <p>Yüksek Öncelik</p>
+          </article>
+          <article>
+            <h3 id="todayCount">0</h3>
+            <p>Bugün Planlanan</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <template id="taskItemTemplate">
+      <li>
+        <div>
+          <strong class="task-type"></strong>
+          <p class="task-meta"></p>
+          <small class="task-desc"></small>
+        </div>
+        <span class="pill"></span>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
